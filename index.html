@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Random Non-Verbal Challenge</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.card{
+    width:700px;
+    padding:40px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    text-align:center;
+}
+
+h1{
+    color:#333;
+}
+
+#trait{
+    margin:40px 0;
+    font-size:2.2em;
+    color:#0b57d0;
+    min-height:70px;
+}
+
+button{
+    font-size:1.3em;
+    padding:15px 35px;
+    border:none;
+    border-radius:12px;
+    background:#0b57d0;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0847a6;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Arrange Yourselves By...</h1>
+
+    <div id="trait">Click below!</div>
+
+    <button onclick="pickTrait()">New Challenge</button>
+</div>
+
+<script>
+
+const traits = [
+"Birthday",
+"Height",
+"Shoe Size",
+"Alphabetical by First Name",
+"Alphabetical by Last Name",
+"Number of Siblings",
+"Number of Pets",
+"Favorite Season",
+"Favorite School Subject",
+"Favorite Color",
+"Age",
+"Wake-Up Time Today",
+"Bedtime Last Night",
+"Distance from School",
+"Years at This School",
+"Favorite Sport",
+"Favorite Snack",
+"Number of Letters in First Name",
+"Birth Month",
+"Favorite Animal",
+"Favorite Holiday",
+"Favorite Music Genre",
+"Favorite Ice Cream Flavor",
+"Favorite Board Game",
+"Number of Countries Visited",
+"Hours of Sleep Last Night"
+];
+
+let previous = -1;
+
+function pickTrait(){
+
+    let index;
+
+    do{
+        index = Math.floor(Math.random()*traits.length);
+    } while(index === previous);
+
+    previous = index;
+
+    document.getElementById("trait").textContent = traits[index];
+}
+
+</script>
+
+</body>
+</html>
